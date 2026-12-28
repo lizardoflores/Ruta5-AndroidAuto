@@ -35,7 +35,7 @@ jobs:
             echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > app/google-services.json
             echo "google-services.json generado desde Secret."
           else
-            echo "Secret GOOGLE_SERVICES_JSON_BASE64 no definido; continuando en modo offline (assets/pois.json)."
+            echo "Secret GOOGLE_SERVICES_JSON_BASE64 no definido; continuando en modo offline/web."
           fi
 
       - name: Build Debug APK
@@ -62,7 +62,7 @@ jobs:
           tag_name: v${{ steps.version.outputs.version }}
           name: Ruta5-Auto v${{ steps.version.outputs.version }}
           body: |
-            Compilación automática de Ruta5-Auto (Android Auto - Modo POI).
+            Compilación automática de Ruta5-Auto (App Web 16.14 + Android Auto Modo POI).
             - Archivo: `${{ steps.version.outputs.apk_name }}`
             - Commit: `${{ github.sha }}`
           files: ${{ steps.version.outputs.apk_name }}
