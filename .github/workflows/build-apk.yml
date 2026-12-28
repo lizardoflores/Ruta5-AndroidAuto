@@ -38,8 +38,11 @@ jobs:
             echo "Secret GOOGLE_SERVICES_JSON_BASE64 no definido; continuando en modo offline/web."
           fi
 
-      - name: Build Debug APK
-        run: gradle assembleDebug
+- name: Build Debug APK
+        run: |
+          gradle assembleDebug \
+            -Pandroid.injected.version.code=${{ github.run_number }} \
+            -Pandroid.injected.version.name=1.0.${{ github.run_number }}
 
       - name: Prepare versioned APK
         id: version
