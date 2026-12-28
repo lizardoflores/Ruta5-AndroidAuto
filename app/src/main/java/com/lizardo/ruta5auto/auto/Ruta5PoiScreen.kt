@@ -30,7 +30,6 @@ class Ruta5PoiScreen(carContext: CarContext) : Screen(carContext) {
         }
 
         val listBuilder = ItemList.Builder()
-        // Android Auto limita la cantidad visible de filas por seguridad (máximo 6 en algunos hosts)
         val itemsToShow = filtered.take(6)
 
         if (itemsToShow.isEmpty()) {

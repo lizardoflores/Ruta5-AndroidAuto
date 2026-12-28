@@ -1,14 +1,17 @@
 # Ruta5-Auto
 
-Aplicación nativa Android con soporte **Android Auto (Modo POI)** mediante `androidx.car.app:app:1.4.0` (`PlaceListMapTemplate`).
+Aplicación Android unificada que integra:
+1. **En el teléfono:** La aplicación completa de Ruta 5 (versión `16.14` cargada en `WebView` desde `app/src/main/assets/www/`).
+2. **En el vehículo (Android Auto):** Soporte nativo mediante `androidx.car.app:app:1.4.0` (`PlaceListMapTemplate` en Modo POI).
 
-## Estructura
-- `app/src/main/assets/pois.json`: Base de datos local de paradas en modo offline.
-- `app/src/main/java/com/lizardo/ruta5auto/auto/`: Servicio (`Ruta5CarAppService`), sesión (`Ruta5Session`) y pantalla POI (`Ruta5PoiScreen`).
-- `.github/workflows/build-apk.yml`: Compilación automática del APK de depuración con GitHub Actions.
+## Puente de sincronización Web -> Android Auto
+`MainActivity.kt` expone `window.Ruta5AutoBridge.savePoisJson(json)`. Al invocarse desde la app web, guarda las paradas en `filesDir/auto_pois.json`, archivo priorizado por `PoiRepository.kt` sobre el respaldo offline `assets/pois.json`.
 
-## Uso en Android Auto
-1. Sube este contenido a un repositorio en GitHub.
-2. En la pestaña **Actions**, descarga el artefacto `Ruta5-Auto-debug-apk` e instala `app-debug.apk` en el teléfono.
-3. En el teléfono: **Ajustes > Android Auto > Versión** (tocar 10 veces) > menú de tres puntos > **Ajustes de desarrollador > Fuentes desconocidas** (activar).
-4. Conecta el teléfono al vehículo y abre **Ruta5 Auto**.
+## Publicación automática en GitHub Releases
+1. En el repositorio de GitHub: **Settings > Actions > General > Workflow permissions > Read and write permissions**.
+2. Cada *push* a `main` compila el APK, incrementa la versión (`1.0.<run_number>`) y lo publica en **Releases**.
+3. Opcional: agregar el secret `GOOGLE_SERVICES_JSON_BASE64` en **Settings > Secrets and variables > Actions**.
+
+## Activar en Android Auto (APK fuera de Play Store)
+1. En el teléfono: **Ajustes > Android Auto > Versión** (tocar 10 veces).
+2. Menú de tres puntos > **Ajustes de desarrollador > Fuentes desconocidas** (activar).
