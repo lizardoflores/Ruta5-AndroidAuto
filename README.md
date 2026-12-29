@@ -1,12 +1,9 @@
 # Ruta5-Auto
 
-Aplicación Android unificada que integra:
-1. **En el teléfono:** La aplicación completa de Ruta 5 (versión `16.14`) servida mediante `WebViewAssetLoader` bajo origen seguro `https://appassets.androidplatform.net/assets/www/index.html` (soporta `fetch()`, `IndexedDB`, `localStorage`, Service Worker y evita bloqueos de CORS/`file://`).
-2. **En el vehículo (Android Auto):** Soporte nativo mediante `androidx.car.app:app:1.4.0` (`PlaceListMapTemplate` en Modo POI).
+Aplicación Android unificada con soporte **Android Auto (Modo POI)** y la aplicación web completa **16.14** en el teléfono.
 
-## Puente de sincronización Web -> Android Auto
-`MainActivity.kt` expone `window.Ruta5AutoBridge.savePoisJson(json)`. Al invocarse desde la app web, guarda las paradas en `filesDir/auto_pois.json`, archivo priorizado por `PoiRepository.kt` sobre el respaldo offline `assets/pois.json`.
-
-## Versionado automático y GitHub Releases
-- Cada *push* a `main` incrementa automáticamente `versionCode` (`github.run_number`), `versionName` (`1.0.<run_number>`) y el nombre del APK en **Releases**.
-- Asegúrate de habilitar **Settings > Actions > General > Workflow permissions > Read and write permissions**.
+## Correcciones incluidas en v4 (Detección en selector de Android Auto)
+- Se incorporaron los iconos nativos `mipmap-*` (`ic_launcher`, `ic_launcher_round`) y se declararon en `AndroidManifest.xml`.
+- Se configuró `android:permission="androidx.car.app.ACCESS_SURFACE"` en `Ruta5CarAppService` y se agregó `androidx.car.app.NAVIGATION_TEMPLATES` / `androidx.car.app.MAP_TEMPLATES` para compatibilidad con hosts de Android Auto.
+- Se declaró el `<meta-data android:name="com.google.android.gms.car.application" ... />` y `androidx.car.app.minCarApiLevel` (`1`).
+- Se mantuvo `WebViewAssetLoader` bajo `https://appassets.androidplatform.net/assets/www/index.html` y el versionado automático a GitHub Releases.
