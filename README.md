@@ -1,9 +1,14 @@
 # Ruta5-Auto
 
-Aplicación Android unificada con soporte **Android Auto (Modo POI)** y la aplicación web completa **16.14** en el teléfono.
+Aplicación nativa Android con soporte **Android Auto (Modo POI)** mediante `androidx.car.app:app:1.4.0` (`PlaceListMapTemplate`).
 
-## Correcciones incluidas en v4 (Detección en selector de Android Auto)
-- Se incorporaron los iconos nativos `mipmap-*` (`ic_launcher`, `ic_launcher_round`) y se declararon en `AndroidManifest.xml`.
-- Se configuró `android:permission="androidx.car.app.ACCESS_SURFACE"` en `Ruta5CarAppService` y se agregó `androidx.car.app.NAVIGATION_TEMPLATES` / `androidx.car.app.MAP_TEMPLATES` para compatibilidad con hosts de Android Auto.
-- Se declaró el `<meta-data android:name="com.google.android.gms.car.application" ... />` y `androidx.car.app.minCarApiLevel` (`1`).
-- Se mantuvo `WebViewAssetLoader` bajo `https://appassets.androidplatform.net/assets/www/index.html` y el versionado automático a GitHub Releases.
+## Estructura
+- `app/src/main/assets/pois.json`: Base de datos local de paradas en modo offline.
+- `app/src/main/java/com/lizardo/ruta5auto/auto/`: Servicio (`Ruta5CarAppService`), sesión (`Ruta5Session`) y pantalla POI (`Ruta5PoiScreen`).
+- `.github/workflows/build-apk.yml`: Compilación automática del APK de depuración con GitHub Actions.
+
+## Uso en Android Auto
+1. Sube este contenido a un repositorio en GitHub.
+2. En la pestaña **Actions**, descarga el artefacto `Ruta5-Auto-debug-apk` e instala `app-debug.apk` en el teléfono.
+3. En el teléfono: **Ajustes > Android Auto > Versión** (tocar 10 veces) > menú de tres puntos > **Ajustes de desarrollador > Fuentes desconocidas** (activar).
+4. Conecta el teléfono al vehículo y abre **Ruta5 Auto**.
